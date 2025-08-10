@@ -1,0 +1,1396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tzeego - Your Friendly Travel Companion | Find Cheap Flights & Save Big!</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #ffffff;
+            --bg-secondary: #f9fafb;
+            --bg-tertiary: #f3f4f6;
+            --text-primary: #111827;
+            --text-secondary: #6b7280;
+            --text-tertiary: #9ca3af;
+            --border-color: #e5e7eb;
+            --card-bg: #ffffff;
+            --header-bg: rgba(255, 255, 255, 0.9);
+        }
+
+        [data-theme="dark"] {
+            --bg-primary: #111827;
+            --bg-secondary: #1f2937;
+            --bg-tertiary: #374151;
+            --text-primary: #f9fafb;
+            --text-secondary: #d1d5db;
+            --text-tertiary: #9ca3af;
+            --border-color: #374151;
+            --card-bg: #1f2937;
+            --header-bg: rgba(31, 41, 55, 0.9);
+        }
+
+        * {
+            font-family: 'Inter', sans-serif;
+            transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+        }
+        
+        body {
+            background-color: var(--bg-secondary);
+            color: var(--text-primary);
+        }
+        
+        .search-box-shadow {
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+        }
+        
+        .hero-gradient {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-gradient::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><defs><radialGradient id="a" cx="50%" cy="50%"><stop offset="0%" stop-color="%23ffffff" stop-opacity="0.1"/><stop offset="100%" stop-color="%23ffffff" stop-opacity="0"/></radialGradient></defs><circle cx="200" cy="200" r="100" fill="url(%23a)"/><circle cx="800" cy="300" r="150" fill="url(%23a)"/><circle cx="400" cy="700" r="120" fill="url(%23a)"/></svg>') no-repeat center center;
+            background-size: cover;
+            opacity: 0.3;
+        }
+        
+        .tab-active {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+        }
+        
+        /* Mobile menu styles - FIXED */
+        .mobile-menu {
+            transform: translateX(100%);
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            backdrop-filter: blur(20px);
+            background: var(--header-bg);
+            border-left: 1px solid var(--border-color);
+        }
+        
+        .mobile-menu.open {
+            transform: translateX(0);
+        }
+
+        /* Overlay for mobile menu */
+        .mobile-menu-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 40;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .mobile-menu-overlay.show {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .feature-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid var(--border-color);
+            background-color: var(--card-bg);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn-secondary {
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            background: linear-gradient(var(--card-bg), var(--card-bg)) padding-box, linear-gradient(135deg, #667eea, #764ba2) border-box;
+        }
+        
+        .btn-secondary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.2);
+        }
+        
+        .glass-effect {
+            backdrop-filter: blur(20px);
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        [data-theme="dark"] .glass-effect {
+            background: rgba(31, 41, 55, 0.9);
+            border: 1px solid rgba(75, 85, 99, 0.2);
+        }
+        
+        .faq-item {
+            transition: all 0.3s ease;
+            border: 1px solid var(--border-color);
+            background-color: var(--card-bg);
+        }
+        
+        .faq-item:hover {
+            border-color: rgba(102, 126, 234, 0.3);
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.1);
+        }
+        
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .section-padding {
+            padding: 5rem 0;
+        }
+        
+        @media (max-width: 768px) {
+            .section-padding {
+                padding: 3rem 0;
+            }
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .contact-form input, .contact-form textarea {
+            transition: all 0.3s ease;
+            border: 2px solid var(--border-color);
+            background-color: var(--card-bg);
+            color: var(--text-primary);
+        }
+        
+        .contact-form input:focus, .contact-form textarea:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+            transform: translateY(-2px);
+        }
+
+        /* Dark mode toggle */
+        .theme-toggle {
+            position: relative;
+            width: 60px;
+            height: 30px;
+            background: var(--border-color);
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .theme-toggle::before {
+            content: '';
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 24px;
+            height: 24px;
+            background: white;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        [data-theme="dark"] .theme-toggle {
+            background: #667eea;
+        }
+
+        [data-theme="dark"] .theme-toggle::before {
+            transform: translateX(30px);
+        }
+
+        /* Loading animations */
+        .skeleton {
+            background: linear-gradient(90deg, var(--bg-tertiary) 25%, var(--border-color) 50%, var(--bg-tertiary) 75%);
+            background-size: 200% 100%;
+            animation: loading 1.5s infinite;
+        }
+
+        @keyframes loading {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .loading-overlay.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid rgba(102, 126, 234, 0.3);
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Modal styles */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .modal.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 2rem;
+            max-width: 400px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            transform: scale(0.8);
+            transition: all 0.3s ease;
+        }
+
+        .modal.show .modal-content {
+            transform: scale(1);
+        }
+
+        /* Testimonial styles */
+        .testimonial-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Friendly animations */
+        .bounce-in {
+            animation: bounceIn 0.8s ease-out;
+        }
+
+        @keyframes bounceIn {
+            0% { transform: scale(0.3); opacity: 0; }
+            50% { transform: scale(1.05); }
+            70% { transform: scale(0.9); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .wave {
+            animation: wave 2s ease-in-out infinite;
+        }
+
+        @keyframes wave {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(20deg); }
+            75% { transform: rotate(-10deg); }
+        }
+
+        /* Header background */
+        header {
+            background-color: var(--header-bg);
+            backdrop-filter: blur(20px);
+        }
+
+        /* Hamburger menu animation */
+        .hamburger {
+            transition: all 0.3s ease;
+        }
+
+        .hamburger.open {
+            transform: rotate(90deg);
+        }
+    </style>
+</head>
+<body class="font-sans antialiased">
+     Loading Overlay 
+    <div id="loading-overlay" class="loading-overlay">
+        <div class="text-center">
+            <div class="spinner mx-auto mb-4"></div>
+            <p class="text-white text-lg">Finding the best deals for you... ✈️</p>
+        </div>
+    </div>
+
+     Mobile Menu Overlay 
+    <div id="mobile-menu-overlay" class="mobile-menu-overlay md:hidden"></div>
+
+     Header 
+    <header class="sticky top-0 z-50 border-b border-opacity-20" style="border-color: var(--border-color);">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                 Logo 
+                <div class="flex items-center">
+                    <a href="#" class="text-3xl font-bold gradient-text flex items-center">
+                        <span class="wave mr-2">👋</span>
+                        Tzeego
+                    </a>
+                </div>
+                
+                 Desktop Navigation - ONLY visible on md screens and larger 
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#" class="text-current hover:text-purple-600 font-medium transition-colors duration-300 relative group">
+                        Home
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-purple-600 to-blue-600 transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    <a href="#about" class="text-current hover:text-purple-600 font-medium transition-colors duration-300 relative group">
+                        About Us
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-purple-600 to-blue-600 transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    <a href="#testimonials" class="text-current hover:text-purple-600 font-medium transition-colors duration-300 relative group">
+                        Reviews
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-purple-600 to-blue-600 transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    <a href="#faq" class="text-current hover:text-purple-600 font-medium transition-colors duration-300 relative group">
+                        FAQ
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-purple-600 to-blue-600 transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    <a href="#contact" class="text-current hover:text-purple-600 font-medium transition-colors duration-300 relative group">
+                        Contact
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-purple-600 to-blue-600 transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                </nav>
+                
+                 Desktop Actions - ONLY visible on md screens and larger 
+                <div class="hidden md:flex items-center space-x-4">
+                     Dark mode toggle 
+                    <div class="theme-toggle" id="theme-toggle" title="Toggle dark mode">
+                        <i class="fas fa-sun absolute top-1/2 left-2 transform -translate-y-1/2 text-yellow-500 text-xs"></i>
+                        <i class="fas fa-moon absolute top-1/2 right-2 transform -translate-y-1/2 text-blue-300 text-xs"></i>
+                    </div>
+                    
+                    <button id="login-btn" class="px-6 py-2.5 btn-secondary text-purple-600 font-semibold rounded-xl">
+                        <i class="fas fa-sign-in-alt mr-2"></i>Login
+                    </button>
+                    <button id="signup-btn" class="px-6 py-2.5 btn-primary text-white font-semibold rounded-xl">
+                        <i class="fas fa-user-plus mr-2"></i>Join Us
+                    </button>
+                </div>
+                
+                 Mobile menu button - ONLY visible on screens smaller than md 
+                <button id="mobile-menu-button" class="md:hidden p-2 hamburger">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+     Mobile Menu - ONLY visible on screens smaller than md 
+    <div id="mobile-menu" class="mobile-menu fixed inset-y-0 right-0 w-80 z-50 p-6 md:hidden">
+        <div class="flex justify-between items-center mb-8">
+            <a href="#" class="text-2xl font-bold gradient-text">
+                Tzeego
+            </a>
+            <button id="close-mobile-menu" class="p-2">
+                <i class="fas fa-times text-2xl"></i>
+            </button>
+        </div>
+        
+         Mobile Navigation Links 
+        <nav class="flex flex-col space-y-6">
+            <a href="#" class="text-current hover:text-purple-600 font-medium py-3 text-lg transition-colors">
+                <i class="fas fa-home mr-3 w-5"></i>Home
+            </a>
+            <a href="#about" class="text-current hover:text-purple-600 font-medium py-3 text-lg transition-colors">
+                <i class="fas fa-info-circle mr-3 w-5"></i>About Us
+            </a>
+            <a href="#testimonials" class="text-current hover:text-purple-600 font-medium py-3 text-lg transition-colors">
+                <i class="fas fa-star mr-3 w-5"></i>Reviews
+            </a>
+            <a href="#faq" class="text-current hover:text-purple-600 font-medium py-3 text-lg transition-colors">
+                <i class="fas fa-question-circle mr-3 w-5"></i>FAQ
+            </a>
+            <a href="#contact" class="text-current hover:text-purple-600 font-medium py-3 text-lg transition-colors">
+                <i class="fas fa-envelope mr-3 w-5"></i>Contact
+            </a>
+        </nav>
+        
+         Mobile Theme Toggle and Actions 
+        <div class="mt-8">
+            <div class="flex items-center justify-between mb-6 p-4 rounded-xl" style="background-color: var(--bg-tertiary);">
+                <span class="text-sm font-medium flex items-center">
+                    <i class="fas fa-moon mr-2"></i>Dark Mode
+                </span>
+                <div class="theme-toggle mobile-theme-toggle" title="Toggle dark mode">
+                    <i class="fas fa-sun absolute top-1/2 left-2 transform -translate-y-1/2 text-yellow-500 text-xs"></i>
+                    <i class="fas fa-moon absolute top-1/2 right-2 transform -translate-y-1/2 text-blue-300 text-xs"></i>
+                </div>
+            </div>
+            
+            <div class="flex flex-col space-y-4">
+                <button id="mobile-login-btn" class="w-full px-6 py-3 btn-secondary text-purple-600 font-semibold rounded-xl">
+                    <i class="fas fa-sign-in-alt mr-2"></i>Login
+                </button>
+                <button id="mobile-signup-btn" class="w-full px-6 py-3 btn-primary text-white font-semibold rounded-xl">
+                    <i class="fas fa-user-plus mr-2"></i>Join Our Community
+                </button>
+            </div>
+        </div>
+    </div>
+
+     Hero Section 
+    <section class="hero-gradient text-white section-padding relative">
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="max-w-5xl mx-auto text-center">
+                <div class="bounce-in">
+                    <h1 class="text-5xl md:text-7xl font-bold mb-8 leading-tight">
+                        Hey There! Ready to 
+                        <span class="block text-yellow-300">Explore the World? ✈️</span>
+                    </h1>
+                    <p class="text-xl md:text-2xl mb-12 opacity-90 max-w-3xl mx-auto leading-relaxed">
+                        We're here to help you find amazing flight deals and make your travel dreams come true! 
+                        <span class="inline-block">🌍</span>
+                    </p>
+                </div>
+                
+                 Flight Search Box 
+                <div class="glass-effect rounded-2xl p-8 search-box-shadow max-w-4xl mx-auto">
+                    <div class="flex flex-wrap gap-2 mb-8 justify-center">
+                        <button class="tab-button px-6 py-3 font-semibold text-gray-700 tab-active rounded-xl transition-all duration-300">
+                            <i class="fas fa-plane mr-2"></i>Flights
+                        </button>
+                        <button class="tab-button px-6 py-3 font-semibold text-gray-700 rounded-xl transition-all duration-300 hover:bg-gray-100">
+                            <i class="fas fa-bed mr-2"></i>Hotels
+                        </button>
+                        <button class="tab-button px-6 py-3 font-semibold text-gray-700 rounded-xl transition-all duration-300 hover:bg-gray-100">
+                            <i class="fas fa-car mr-2"></i>Rent Cars
+                        </button>
+                        <button class="tab-button px-6 py-3 font-semibold text-gray-700 rounded-xl transition-all duration-300 hover:bg-gray-100">
+                            <i class="fas fa-sim-card mr-2"></i>E-SIM
+                        </button>
+                    </div>
+                    
+                     Loading skeleton for search widgets 
+                    <div id="search-loading" class="hidden">
+                        <div class="space-y-4">
+                            <div class="skeleton h-12 rounded-lg"></div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div class="skeleton h-16 rounded-lg"></div>
+                                <div class="skeleton h-16 rounded-lg"></div>
+                            </div>
+                            <div class="skeleton h-12 rounded-lg"></div>
+                        </div>
+                    </div>
+                    
+                     Travelpayouts search widgets 
+                    <div id="flights-widget" class="text-gray-800">
+                        <script async src="https://trpwdg.com/content?trs=446445&shmarker=661130.661130&locale=en&curr=USD&powered_by=true&border_radius=0&plain=true&color_button=%232681ff&color_button_text=%23ffffff&color_border=%232681ff&promo_id=4132&campaign_id=121" charset="utf-8"></script>
+                    </div>
+                    <div id="hotels-widget" class="text-gray-800 hidden">
+                        <script async src="https://trpwdg.com/content?trs=446445&shmarker=661130.661130&lang=www&layout=S4279&powered_by=true&campaign_id=121&promo_id=4038" charset="utf-8"></script>
+                    </div>
+                    <div id="rent-cars-widget" class="text-gray-800 hidden">
+                        <script async src="https://trpwdg.com/content?trs=446445&shmarker=661130.661130&locale=en&powered_by=true&border_radius=30&plain=true&show_logo=true&color_background=%23125169ff&color_button=%23FF4C00ff&color_text=%23000000&color_input_text=%23000000&color_button_text=%23ffffff&promo_id=4480&campaign_id=10" charset="utf-8"></script>
+                    </div>
+                    <div id="e-sim-widget" class="text-gray-800 hidden">
+                        <script async src="https://trpwdg.com/content?trs=446445&shmarker=661130.661130&locale=en&powered_by=true&color_button=%230A4D73ff&color_focused=%23030C0Dff&secondary=%23FFFFFF&dark=%2311100f&light=%23FFFFFF&special=%23C4C4C4&border_radius=27&plain=false&no_labels=true&promo_id=8588&campaign_id=541" charset="utf-8"></script>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+     Features Section 
+    <section class="section-padding" style="background-color: var(--bg-primary);">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold mb-6" style="color: var(--text-primary);">
+                    Why Travelers Love Tzeego 💙
+                </h2>
+                <p class="text-xl max-w-3xl mx-auto leading-relaxed" style="color: var(--text-secondary);">
+                    We're not just another booking site - we're your travel buddy who always has your back!
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <div class="feature-card p-8 rounded-2xl">
+                    <div class="w-16 h-16 bg-gradient-to-br from-blue-500 to-purple-600 rounded-2xl flex items-center justify-center mb-6 animate-float">
+                        <i class="fas fa-percentage text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4" style="color: var(--text-primary);">Best Price Promise 🎯</h3>
+                    <p class="leading-relaxed" style="color: var(--text-secondary);">
+                        We search everywhere so you don't have to! Our smart system compares hundreds of sites to find you the sweetest deals.
+                    </p>
+                </div>
+                
+                <div class="feature-card p-8 rounded-2xl">
+                    <div class="w-16 h-16 bg-gradient-to-br from-red-500 to-pink-600 rounded-2xl flex items-center justify-center mb-6 animate-float" style="animation-delay: 2s;">
+                        <i class="fas fa-coins text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4" style="color: var(--text-primary);">Cashback Rewards 💰</h3>
+                    <p class="leading-relaxed" style="color: var(--text-secondary);">
+                        Every booking earns you money back! It's like getting paid to travel - who doesn't love that?
+                    </p>
+                </div>
+                
+                <div class="feature-card p-8 rounded-2xl">
+                    <div class="w-16 h-16 bg-gradient-to-br from-green-500 to-teal-600 rounded-2xl flex items-center justify-center mb-6 animate-float" style="animation-delay: 4s;">
+                        <i class="fas fa-bell text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4" style="color: var(--text-primary);">Smart Alerts 🔔</h3>
+                    <p class="leading-relaxed" style="color: var(--text-secondary);">
+                        We'll ping you the moment prices drop on your dream destinations. No more FOMO!
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+     Testimonials Section 
+    <section id="testimonials" class="section-padding" style="background-color: var(--bg-secondary);">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold mb-6" style="color: var(--text-primary);">
+                    What Our Happy Travelers Say 😊
+                </h2>
+                <p class="text-xl max-w-3xl mx-auto leading-relaxed" style="color: var(--text-secondary);">
+                    Don't just take our word for it - here's what real people are saying about their Tzeego experience!
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <div class="testimonial-card p-8 rounded-2xl">
+                    <div class="flex items-center mb-6">
+                        <img src="/placeholder.svg?height=60&width=60" alt="Sarah Johnson" class="w-15 h-15 rounded-full mr-4">
+                        <div>
+                            <h4 class="font-bold text-lg" style="color: var(--text-primary);">Sarah Johnson</h4>
+                            <p class="text-sm" style="color: var(--text-secondary);">Frequent Traveler</p>
+                            <div class="flex text-yellow-400 mt-1">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="leading-relaxed" style="color: var(--text-secondary);">
+                        "Tzeego saved me over $400 on my trip to Japan! The interface is so user-friendly, and I love getting cashback on every booking. It's like having a travel agent in my pocket! 🇯🇵"
+                    </p>
+                </div>
+                
+                <div class="testimonial-card p-8 rounded-2xl">
+                    <div class="flex items-center mb-6">
+                        <img src="/placeholder.svg?height=60&width=60" alt="Mike Chen" class="w-15 h-15 rounded-full mr-4">
+                        <div>
+                            <h4 class="font-bold text-lg" style="color: var(--text-primary);">Mike Chen</h4>
+                            <p class="text-sm" style="color: var(--text-secondary);">Business Traveler</p>
+                            <div class="flex text-yellow-400 mt-1">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="leading-relaxed" style="color: var(--text-secondary);">
+                        "As someone who travels for work constantly, Tzeego has become my go-to. The price alerts are a game-changer, and the customer service is genuinely helpful. Highly recommend! ✈️"
+                    </p>
+                </div>
+                
+                <div class="testimonial-card p-8 rounded-2xl">
+                    <div class="flex items-center mb-6">
+                        <img src="/placeholder.svg?height=60&width=60" alt="Emma & David" class="w-15 h-15 rounded-full mr-4">
+                        <div>
+                            <h4 class="font-bold text-lg" style="color: var(--text-primary);">Emma & David</h4>
+                            <p class="text-sm" style="color: var(--text-secondary);">Honeymooners</p>
+                            <div class="flex text-yellow-400 mt-1">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="leading-relaxed" style="color: var(--text-secondary);">
+                        "We planned our entire honeymoon through Tzeego and saved enough money to extend our trip by 3 days! The whole process was smooth and stress-free. Thank you for making our dream trip possible! 💕"
+                    </p>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <p class="text-lg font-medium mb-4" style="color: var(--text-primary);">Join thousands of happy travelers!</p>
+                <div class="flex justify-center items-center space-x-8 text-sm" style="color: var(--text-secondary);">
+                    <div class="flex items-center">
+                        <i class="fas fa-users text-purple-600 mr-2"></i>
+                        <span>50,000+ Users</span>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fas fa-star text-yellow-400 mr-2"></i>
+                        <span>4.9/5 Rating</span>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fas fa-plane text-blue-600 mr-2"></i>
+                        <span>1M+ Flights Booked</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+     About Us Section 
+    <section id="about" class="section-padding" style="background-color: var(--bg-primary);">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col lg:flex-row items-center max-w-7xl mx-auto">
+                <div class="lg:w-1/2 mb-12 lg:mb-0 lg:pr-12">
+                    <h2 class="text-4xl md:text-5xl font-bold mb-6" style="color: var(--text-primary);">
+                        Hey, We're Tzeego! 👋
+                    </h2>
+                    <p class="text-xl mb-6 leading-relaxed" style="color: var(--text-secondary);">
+                        Started in 2025 by a group of travel enthusiasts who got tired of overpaying for flights. We thought, "There's got to be a better way!" - and here we are!
+                    </p>
+                    <p class="text-lg mb-8 leading-relaxed" style="color: var(--text-secondary);">
+                        Our mission is simple: make travel affordable and accessible for everyone. Whether you're planning a weekend getaway or a round-the-world adventure, we've got your back! 🌍
+                    </p>
+                    <button class="btn-primary px-8 py-4 text-white font-semibold rounded-xl text-lg">
+                        <i class="fas fa-heart mr-2"></i>Learn Our Story
+                    </button>
+                </div>
+                <div class="lg:w-1/2">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1506929562872-bb421503ef21?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Travel destination" class="rounded-2xl shadow-2xl w-full">
+                        <div class="absolute -bottom-6 -left-6 w-24 h-24 bg-gradient-to-br from-yellow-400 to-orange-500 rounded-2xl opacity-80"></div>
+                        <div class="absolute -top-6 -right-6 w-32 h-32 bg-gradient-to-br from-purple-400 to-pink-500 rounded-2xl opacity-60"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+     Newsletter Section 
+    <section class="section-padding bg-gradient-to-r from-gray-900 via-purple-900 to-gray-900 text-white relative overflow-hidden">
+        <div class="absolute inset-0 bg-black opacity-50"></div>
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="max-w-4xl mx-auto text-center">
+                <h2 class="text-4xl md:text-5xl font-bold mb-6">
+                    Don't Miss Out on Amazing Deals! 📧
+                </h2>
+                <p class="text-xl text-gray-300 mb-12 leading-relaxed">
+                    Join our newsletter family and be the first to know about flash sales, exclusive discounts, and insider travel tips!
+                </p>
+                
+                <form class="flex flex-col sm:flex-row gap-4 max-w-2xl mx-auto">
+                    <input type="email" placeholder="Enter your email address" class="flex-grow px-6 py-4 rounded-xl text-gray-800 focus:outline-none focus:ring-4 focus:ring-purple-500/50 text-lg" required>
+                    <button type="submit" class="px-8 py-4 bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 font-semibold rounded-xl transition-all duration-300 transform hover:scale-105 text-lg">
+                        <i class="fas fa-paper-plane mr-2"></i>Count Me In!
+                    </button>
+                </form>
+                
+                <p class="text-sm text-gray-400 mt-6">
+                    <i class="fas fa-shield-alt mr-1"></i>
+                    We respect your privacy. Unsubscribe anytime with one click.
+                </p>
+            </div>
+        </div>
+    </section>
+
+     FAQ Section 
+    <section id="faq" class="section-padding" style="background-color: var(--bg-primary);">
+        <div class="container mx-auto px-6">
+            <div class="max-w-4xl mx-auto">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl md:text-5xl font-bold mb-6" style="color: var(--text-primary);">
+                        Got Questions? We've Got Answers! 🤔
+                    </h2>
+                    <p class="text-xl leading-relaxed" style="color: var(--text-secondary);">
+                        Here are the most common questions our travelers ask us
+                    </p>
+                </div>
+                
+                <div class="space-y-6">
+                    <div class="faq-item rounded-2xl overflow-hidden">
+                        <button class="faq-toggle w-full px-8 py-6 text-left font-semibold hover:bg-opacity-50 flex justify-between items-center text-lg" style="color: var(--text-primary); background-color: var(--bg-tertiary);">
+                            <span>How does Tzeego find the best flight prices? 🔍</span>
+                            <i class="fas fa-chevron-down transition-transform duration-300 text-purple-600"></i>
+                        </button>
+                        <div class="faq-content px-8 pb-6 hidden">
+                            <p class="leading-relaxed text-lg" style="color: var(--text-secondary);">
+                                Great question! We're like a super-powered search engine that scans hundreds of airline websites and travel agencies in real-time. Think of us as your personal travel detective - we do all the hard work so you can just pick the best deal! 🕵️‍♀️
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item rounded-2xl overflow-hidden">
+                        <button class="faq-toggle w-full px-8 py-6 text-left font-semibold hover:bg-opacity-50 flex justify-between items-center text-lg" style="color: var(--text-primary); background-color: var(--bg-tertiary);">
+                            <span>How does the cashback program work? 💸</span>
+                            <i class="fas fa-chevron-down transition-transform duration-300 text-purple-600"></i>
+                        </button>
+                        <div class="faq-content px-8 pb-6 hidden">
+                            <p class="leading-relaxed text-lg" style="color: var(--text-secondary);">
+                                It's simple and awesome! When you book through Tzeego with an account, you automatically earn cashback (usually 1-5% depending on the booking). Your cashback builds up in your account and you can either use it for future trips or cash it out. It's our way of saying thanks for choosing us! 🎉
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item rounded-2xl overflow-hidden">
+                        <button class="faq-toggle w-full px-8 py-6 text-left font-semibold hover:bg-opacity-50 flex justify-between items-center text-lg" style="color: var(--text-primary); background-color: var(--bg-tertiary);">
+                            <span>Is Tzeego really free to use? 🆓</span>
+                            <i class="fas fa-chevron-down transition-transform duration-300 text-purple-600"></i>
+                        </button>
+                        <div class="faq-content px-8 pb-6 hidden">
+                            <p class="leading-relaxed text-lg" style="color: var(--text-secondary);">
+                                We don't charge you a penny. We earn a small commission from our travel partners when you book, which allows us to keep our service free AND give you cashback rewards. It's a win-win! 🏆
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item rounded-2xl overflow-hidden">
+                        <button class="faq-toggle w-full px-8 py-6 text-left font-semibold hover:bg-opacity-50 flex justify-between items-center text-lg" style="color: var(--text-primary); background-color: var(--bg-tertiary);">
+                            <span>How do I set up price alerts? 🔔</span>
+                            <i class="fas fa-chevron-down transition-transform duration-300 text-purple-600"></i>
+                        </button>
+                        <div class="faq-content px-8 pb-6 hidden">
+                            <p class="leading-relaxed text-lg" style="color: var(--text-secondary);">
+                                Super easy! After you search for flights, you'll see a "Create Price Alert" button. Click it, tell us your dream price, and we'll watch the market for you. When prices drop, we'll send you a friendly notification. No more constantly checking prices - we've got you covered! 📱
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+     Contact Section 
+    <section id="contact" class="section-padding" style="background-color: var(--bg-secondary);">
+        <div class="container mx-auto px-6">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl md:text-5xl font-bold mb-6" style="color: var(--text-primary);">
+                        Let's Chat! We're Here to Help 💬
+                    </h2>
+                    <p class="text-xl leading-relaxed" style="color: var(--text-secondary);">
+                        Have questions, suggestions, or just want to say hi? We'd love to hear from you!
+                    </p>
+                </div>
+                
+                <div class="rounded-3xl shadow-2xl overflow-hidden" style="background-color: var(--card-bg);">
+                    <div class="flex flex-col lg:flex-row">
+                        <div class="lg:w-2/5 bg-gradient-to-br from-purple-600 to-blue-600 text-white p-12 relative overflow-hidden">
+                            <div class="absolute top-0 right-0 w-32 h-32 bg-white opacity-10 rounded-full -mr-16 -mt-16"></div>
+                            <div class="absolute bottom-0 left-0 w-24 h-24 bg-white opacity-10 rounded-full -ml-12 -mb-12"></div>
+                            
+                            <h3 class="text-2xl font-bold mb-8 relative z-10">
+                                <i class="fas fa-comments mr-3"></i>Get in Touch
+                            </h3>
+                            <div class="space-y-8 relative z-10">
+                                <div class="flex items-start">
+                                    <div class="bg-white bg-opacity-20 p-3 rounded-xl mr-4 flex-shrink-0">
+                                        <i class="fas fa-map-marker-alt text-xl"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-lg mb-1">Our Home Base 🏠</h4>
+                                        <p class="text-purple-100">Beirut, Lebanon</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start">
+                                    <div class="bg-white bg-opacity-20 p-3 rounded-xl mr-4 flex-shrink-0">
+                                        <i class="fas fa-phone-alt text-xl"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-lg mb-1">Give Us a Ring 📞</h4>
+                                        <p class="text-purple-100">+961 3 444 171</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start">
+                                    <div class="bg-white bg-opacity-20 p-3 rounded-xl mr-4 flex-shrink-0">
+                                        <i class="fas fa-envelope text-xl"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-lg mb-1">Drop Us a Line ✉️</h4>
+                                        <p class="text-purple-100">hello@tzeego.com</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="lg:w-3/5 p-12">
+                            <form action="https://formspree.io/f/mqalwbrv" method="POST" class="contact-form">
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                                    <div>
+                                        <label for="name" class="block font-semibold mb-3 text-lg" style="color: var(--text-primary);">
+                                            <i class="fas fa-user mr-2 text-purple-600"></i>Your Name
+                                        </label>
+                                        <input type="text" id="name" name="name" placeholder="What should we call you?" 
+                                            class="w-full px-6 py-4 border rounded-xl focus:outline-none text-lg" required>
+                                    </div>
+                                    <div>
+                                        <label for="email" class="block font-semibold mb-3 text-lg" style="color: var(--text-primary);">
+                                            <i class="fas fa-envelope mr-2 text-purple-600"></i>Email Address
+                                        </label>
+                                        <input type="email" id="email" name="email" placeholder="your.email@example.com" 
+                                            class="w-full px-6 py-4 border rounded-xl focus:outline-none text-lg" required>
+                                    </div>
+                                </div>
+                                <div class="mb-6">
+                                    <label for="subject" class="block font-semibold mb-3 text-lg" style="color: var(--text-primary);">
+                                        <i class="fas fa-tag mr-2 text-purple-600"></i>What's this about?
+                                    </label>
+                                    <input type="text" id="subject" name="subject" placeholder="Brief subject line" 
+                                        class="w-full px-6 py-4 border rounded-xl focus:outline-none text-lg" required>
+                                </div>
+                                <div class="mb-8">
+                                    <label for="message" class="block font-semibold mb-3 text-lg" style="color: var(--text-primary);">
+                                        <i class="fas fa-comment-dots mr-2 text-purple-600"></i>Your Message
+                                    </label>
+                                    <textarea id="message" name="message" rows="5" placeholder="Tell us what's on your mind..." 
+                                        class="w-full px-6 py-4 border rounded-xl focus:outline-none resize-none text-lg" required></textarea>
+                                </div>
+                                <button type="submit" 
+                                    class="w-full btn-primary px-8 py-4 text-white font-semibold rounded-xl text-lg">
+                                    <i class="fas fa-paper-plane mr-2"></i>Send Message
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+     Footer 
+    <footer class="bg-gray-900 text-white pt-20 pb-8">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
+                <div class="md:col-span-1">
+                    <a href="#" class="text-3xl font-bold text-white mb-6 inline-block gradient-text flex items-center">
+                        <span class="mr-2">✈️</span>
+                        Tzeego
+                    </a>
+                    <p class="text-gray-400 mb-6 leading-relaxed text-lg">
+                        Your friendly travel companion, helping you explore the world without breaking the bank! 🌍
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="https://www.facebook.com/share/1DsNtCCxWU/" target="_blank" class="w-12 h-12 bg-gray-800 rounded-xl flex items-center justify-center text-gray-400 hover:text-white hover:bg-purple-600 transition-all duration-300">
+                            <i class="fab fa-facebook-f text-lg"></i>
+                        </a>
+                        <a href="https://www.instagram.com/tzeego_?igsh=YzljYTk1ODg3Zg==" target="_blank" class="w-12 h-12 bg-gray-800 rounded-xl flex items-center justify-center text-gray-400 hover:text-white hover:bg-purple-600 transition-all duration-300">
+                            <i class="fab fa-instagram text-lg"></i>
+                        </a>
+                        <a href="https://vm.tiktok.com/ZSSpdcehG/" target="_blank" class="w-12 h-12 bg-gray-800 rounded-xl flex items-center justify-center text-gray-400 hover:text-white hover:bg-purple-600 transition-all duration-300">
+                            <i class="fab fa-tiktok text-lg"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-xl font-bold mb-6">Company</h4>
+                    <ul class="space-y-4">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors duration-300 text-lg">About Us</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors duration-300 text-lg">Join Our Team</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors duration-300 text-lg">Press Kit</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors duration-300 text-lg">Travel Blog</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-xl font-bold mb-6">Support</h4>
+                    <ul class="space-y-4">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors duration-300 text-lg">Help Center</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors duration-300 text-lg">Contact Us</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors duration-300 text-lg">Privacy Policy</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors duration-300 text-lg">Terms of Service</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-xl font-bold mb-6">Stay Connected 📱</h4>
+                    <p class="text-gray-400 mb-6 text-lg">Get travel tips and exclusive deals!</p>
+                    <form class="flex">
+                        <input type="email" placeholder="Your email" class="px-4 py-3 rounded-l-xl text-gray-800 focus:outline-none w-full">
+                        <button type="submit" class="px-6 py-3 bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 rounded-r-xl transition-all duration-300">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-8">
+                <div class="flex flex-col md:flex-row justify-between items-center">
+                    <p class="text-gray-400 mb-4 md:mb-0 text-lg">
+                        © 2025 Tzeego. Made with ❤️ for travelers everywhere.
+                    </p>
+                    <div class="flex space-x-8">
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors duration-300">Privacy Policy</a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors duration-300">Terms of Service</a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors duration-300">Sitemap</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+     Login Modal 
+    <div id="login-modal" class="modal">
+        <div class="modal-content">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-bold" style="color: var(--text-primary);">
+                    <i class="fas fa-sign-in-alt mr-2 text-purple-600"></i>Welcome Back! 👋
+                </h2>
+                <button id="close-login-modal" class="text-gray-500 hover:text-gray-700 text-2xl">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <form id="login-form">
+                <div class="mb-4">
+                    <label for="login-email" class="block font-semibold mb-2" style="color: var(--text-primary);">Email</label>
+                    <input type="email" id="login-email" name="email" placeholder="your.email@example.com" 
+                        class="w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500" style="background-color: var(--card-bg); color: var(--text-primary); border-color: var(--border-color);" required>
+                </div>
+                
+                <div class="mb-6">
+                    <label for="login-password" class="block font-semibold mb-2" style="color: var(--text-primary);">Password</label>
+                    <input type="password" id="login-password" name="password" placeholder="Your password" 
+                        class="w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500" style="background-color: var(--card-bg); color: var(--text-primary); border-color: var(--border-color);" required>
+                </div>
+                
+                <button type="submit" class="w-full btn-primary px-6 py-3 text-white font-semibold rounded-lg mb-4">
+                    <i class="fas fa-sign-in-alt mr-2"></i>Sign In
+                </button>
+                
+                <div class="text-center">
+                    <p class="text-sm" style="color: var(--text-secondary);">
+                        Don't have an account? 
+                        <button type="button" id="switch-to-signup" class="text-purple-600 hover:underline font-semibold">Join us!</button>
+                    </p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+     Signup Modal 
+    <div id="signup-modal" class="modal">
+        <div class="modal-content">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-bold" style="color: var(--text-primary);">
+                    <i class="fas fa-user-plus mr-2 text-purple-600"></i>Join Our Travel Family! 🎉
+                </h2>
+                <button id="close-signup-modal" class="text-gray-500 hover:text-gray-700 text-2xl">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <form id="signup-form">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                    <div>
+                        <label for="signup-firstname" class="block font-semibold mb-2" style="color: var(--text-primary);">First Name</label>
+                        <input type="text" id="signup-firstname" name="firstname" placeholder="John" 
+                            class="w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500" style="background-color: var(--card-bg); color: var(--text-primary); border-color: var(--border-color);" required>
+                    </div>
+                    <div>
+                        <label for="signup-lastname" class="block font-semibold mb-2" style="color: var(--text-primary);">Last Name</label>
+                        <input type="text" id="signup-lastname" name="lastname" placeholder="Doe" 
+                            class="w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500" style="background-color: var(--card-bg); color: var(--text-primary); border-color: var(--border-color);" required>
+                    </div>
+                </div>
+                
+                <div class="mb-4">
+                    <label for="signup-email" class="block font-semibold mb-2" style="color: var(--text-primary);">Email</label>
+                    <input type="email" id="signup-email" name="email" placeholder="your.email@example.com" 
+                        class="w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500" style="background-color: var(--card-bg); color: var(--text-primary); border-color: var(--border-color);" required>
+                </div>
+                
+                <div class="mb-4">
+                    <label for="signup-password" class="block font-semibold mb-2" style="color: var(--text-primary);">Password</label>
+                    <input type="password" id="signup-password" name="password" placeholder="Create a strong password" 
+                        class="w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500" style="background-color: var(--card-bg); color: var(--text-primary); border-color: var(--border-color);" required>
+                </div>
+                
+                <div class="mb-6">
+                    <label class="flex items-center">
+                        <input type="checkbox" id="signup-terms" name="terms" class="mr-3 w-4 h-4 text-purple-600 rounded focus:ring-purple-500" required>
+                        <span class="text-sm" style="color: var(--text-secondary);">
+                            I agree to the <a href="#" class="text-purple-600 hover:underline">Terms of Service</a> and <a href="#" class="text-purple-600 hover:underline">Privacy Policy</a>
+                        </span>
+                    </label>
+                </div>
+                
+                <button type="submit" class="w-full btn-primary px-6 py-3 text-white font-semibold rounded-lg mb-4">
+                    <i class="fas fa-user-plus mr-2"></i>Create My Account
+                </button>
+                
+                <div class="text-center">
+                    <p class="text-sm" style="color: var(--text-secondary);">
+                        Already have an account? 
+                        <button type="button" id="switch-to-login" class="text-purple-600 hover:underline font-semibold">Sign in!</button>
+                    </p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Theme toggle functionality
+        const themeToggle = document.getElementById('theme-toggle');
+        const mobileThemeToggle = document.querySelector('.mobile-theme-toggle');
+        const body = document.body;
+
+        function toggleTheme() {
+            const currentTheme = body.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            
+            body.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            
+            // Add a nice transition effect
+            body.style.transition = 'all 0.3s ease';
+            setTimeout(() => {
+                body.style.transition = '';
+            }, 300);
+        }
+
+        // Initialize theme from localStorage
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        body.setAttribute('data-theme', savedTheme);
+
+        themeToggle.addEventListener('click', toggleTheme);
+        mobileThemeToggle.addEventListener('click', toggleTheme);
+
+        // Loading overlay functionality
+        const loadingOverlay = document.getElementById('loading-overlay');
+        
+        function showLoading() {
+            loadingOverlay.classList.add('show');
+        }
+        
+        function hideLoading() {
+            loadingOverlay.classList.remove('show');
+        }
+
+        // Simulate loading when page loads
+        window.addEventListener('load', () => {
+            setTimeout(hideLoading, 1500);
+        });
+
+        // Mobile menu toggle - FIXED IMPLEMENTATION
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileMenuOverlay = document.getElementById('mobile-menu-overlay');
+        const closeMobileMenu = document.getElementById('close-mobile-menu');
+        const hamburger = document.querySelector('.hamburger');
+        
+        function openMobileMenu() {
+            mobileMenu.classList.add('open');
+            mobileMenuOverlay.classList.add('show');
+            hamburger.classList.add('open');
+            document.body.style.overflow = 'hidden'; // Prevent background scrolling
+        }
+        
+        function closeMobileMenuFunc() {
+            mobileMenu.classList.remove('open');
+            mobileMenuOverlay.classList.remove('show');
+            hamburger.classList.remove('open');
+            document.body.style.overflow = ''; // Restore scrolling
+        }
+        
+        mobileMenuButton.addEventListener('click', openMobileMenu);
+        closeMobileMenu.addEventListener('click', closeMobileMenuFunc);
+        mobileMenuOverlay.addEventListener('click', closeMobileMenuFunc);
+        
+        // Close mobile menu when clicking on navigation links
+        const mobileNavLinks = document.querySelectorAll('#mobile-menu nav a');
+        mobileNavLinks.forEach(link => {
+            link.addEventListener('click', closeMobileMenuFunc);
+        });
+
+        // Modal functionality
+        const loginModal = document.getElementById('login-modal');
+        const signupModal = document.getElementById('signup-modal');
+        const loginBtns = document.querySelectorAll('#login-btn, #mobile-login-btn');
+        const signupBtns = document.querySelectorAll('#signup-btn, #mobile-signup-btn');
+        const closeLoginModal = document.getElementById('close-login-modal');
+        const closeSignupModal = document.getElementById('close-signup-modal');
+        const switchToSignup = document.getElementById('switch-to-signup');
+        const switchToLogin = document.getElementById('switch-to-login');
+
+        function showModal(modal) {
+            modal.classList.add('show');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function hideModal(modal) {
+            modal.classList.remove('show');
+            document.body.style.overflow = '';
+        }
+
+        loginBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                showModal(loginModal);
+                closeMobileMenuFunc(); // Close mobile menu if open
+            });
+        });
+
+        signupBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                showModal(signupModal);
+                closeMobileMenuFunc(); // Close mobile menu if open
+            });
+        });
+
+        closeLoginModal.addEventListener('click', () => hideModal(loginModal));
+        closeSignupModal.addEventListener('click', () => hideModal(signupModal));
+
+        switchToSignup.addEventListener('click', () => {
+            hideModal(loginModal);
+            showModal(signupModal);
+        });
+
+        switchToLogin.addEventListener('click', () => {
+            hideModal(signupModal);
+            showModal(loginModal);
+        });
+
+        // Close modals when clicking outside
+        [loginModal, signupModal].forEach(modal => {
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    hideModal(modal);
+                }
+            });
+        });
+
+        // Form submissions with loading
+        const loginForm = document.getElementById('login-form');
+        const signupForm = document.getElementById('signup-form');
+
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            showLoading();
+            
+            // Simulate API call
+            setTimeout(() => {
+                hideLoading();
+                hideModal(loginModal);
+                
+                // Show success message
+                alert('Welcome back! 🎉 You\'ve been successfully logged in.');
+            }, 2000);
+        });
+
+        signupForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            showLoading();
+            
+            // Simulate API call
+            setTimeout(() => {
+                hideLoading();
+                hideModal(signupModal);
+                
+                // Show success message
+                alert('Welcome to the Tzeego family! 🎉 Your account has been created successfully.');
+            }, 2000);
+        });
+        
+        // FAQ toggle with smooth animations
+        const faqToggles = document.querySelectorAll('.faq-toggle');
+        
+        faqToggles.forEach(toggle => {
+            toggle.addEventListener('click', () => {
+                const content = toggle.nextElementSibling;
+                const icon = toggle.querySelector('i');
+                const isOpen = !content.classList.contains('hidden');
+                
+                // Close all other FAQ items
+                faqToggles.forEach(otherToggle => {
+                    if (otherToggle !== toggle) {
+                        const otherContent = otherToggle.nextElementSibling;
+                        const otherIcon = otherToggle.querySelector('i');
+                        otherContent.classList.add('hidden');
+                        otherIcon.classList.remove('rotate-180');
+                    }
+                });
+                
+                // Toggle current item
+                if (isOpen) {
+                    content.classList.add('hidden');
+                    icon.classList.remove('rotate-180');
+                } else {
+                    content.classList.remove('hidden');
+                    icon.classList.add('rotate-180');
+                }
+            });
+        });
+
+        // Tab switching with enhanced animations
+        const tabButtons = document.querySelectorAll('.tab-button');
+        const widgets = {
+            'Flights': document.getElementById('flights-widget'),
+            'Hotels': document.getElementById('hotels-widget'),
+            'Rent Cars': document.getElementById('rent-cars-widget'),
+            'E-SIM': document.getElementById('e-sim-widget')
+        };
+
+        tabButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                // Show loading skeleton
+                const searchLoading = document.getElementById('search-loading');
+                searchLoading.classList.remove('hidden');
+                
+                // Hide all widgets
+                Object.values(widgets).forEach(widget => {
+                    widget.classList.add('hidden');
+                });
+                
+                // Remove active class from all buttons
+                tabButtons.forEach(btn => {
+                    btn.classList.remove('tab-active');
+                    btn.classList.add('text-gray-700');
+                });
+
+                // Add active class to clicked button
+                button.classList.add('tab-active');
+                button.classList.remove('text-gray-700');
+
+                // Simulate loading and show the corresponding widget
+                const tabName = button.textContent.trim().replace(/.*\s/, ''); // Remove icon
+                setTimeout(() => {
+                    searchLoading.classList.add('hidden');
+                    if (widgets[tabName]) {
+                        widgets[tabName].classList.remove('hidden');
+                    }
+                }, 800);
+            });
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    // Close mobile menu if open
+                    closeMobileMenuFunc();
+                }
+            });
+        });
+
+        // Add scroll effect to header
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.backdropFilter = 'blur(20px)';
+            } else {
+                header.style.backdropFilter = 'blur(20px)';
+            }
+        });
+
+        // Newsletter form submission
+        document.querySelectorAll('form').forEach(form => {
+            if (form.querySelector('input[type="email"]') && !form.id) {
+                form.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    showLoading();
+                    
+                    setTimeout(() => {
+                        hideLoading();
+                        alert('Thanks for subscribing! 📧 You\'ll be the first to know about amazing deals!');
+                        form.reset();
+                    }, 1500);
+                });
+            }
+        });
+
+        // Add friendly interactions
+        const friendlyMessages = [
+            "Looking for your next adventure? 🌟",
+            "Ready to explore the world? ✈️",
+            "Let's find you an amazing deal! 💫",
+            "Your dream destination awaits! 🏝️"
+        ];
+
+        // Show random friendly message on page load
+        setTimeout(() => {
+            const randomMessage = friendlyMessages[Math.floor(Math.random() * friendlyMessages.length)];
+            console.log(`%c${randomMessage}`, 'color: #667eea; font-size: 16px; font-weight: bold;');
+        }, 2000);
+
+        // Add bounce animation to feature cards on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('bounce-in');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.feature-card, .testimonial-card').forEach(card => {
+            observer.observe(card);
+        });
+
+        // Show initial loading
+        showLoading();
+    </script>
+</body>
+</html>
